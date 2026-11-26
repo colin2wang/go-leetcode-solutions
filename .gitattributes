@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Normalize all text files to LF in the repo
+* text=auto eol=lf
+
+# Windows scripts need CRLF to run reliably
+tools/new-problem.ps1 text eol=crlf

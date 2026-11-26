@@ -1,6 +1,8 @@
 # Go LeetCode Solutions
 
-A collection of LeetCode problem solutions implemented in Go (Golang) with automated testing.
+![Go](https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go&logoColor=white)
+
+A collection of LeetCode problem solutions with automated testing.
 
 ## Overview
 

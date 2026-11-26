@@ -1,0 +1,33 @@
+version: '3'
+
+tasks:
+  build:new-problem:
+    desc: Compile tools/new-problem.go to tools/new-problem.exe
+    cmds:
+      - go build -o tools/new-problem.exe tools/new-problem.go
+    sources:
+      - tools/new-problem.go
+      - tools/problem-template.txt
+    generates:
+      - tools/new-problem.exe
+
+  test:
+    desc: Run go test for one problem (NUMBER=0001)
+    vars:
+      NUMBER: '{{.NUMBER | default "0001"}}'
+    cmds:
+      - go test problems/{{.NUMBER}}-*_test.go
+
+  new-problem:
+    desc: Create a new problem test file (NUMBER=2 NAME=two-sum)
+    vars:
+      NUMBER: '{{.NUMBER | default "0"}}'
+      NAME: '{{.NAME | default ""}}'
+    cmds:
+      - pwsh -NoProfile -File tools/new-problem.ps1 -Number {{.NUMBER}} -Name '{{.NAME}}'
+
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+    silent: true

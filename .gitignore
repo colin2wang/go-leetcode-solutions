@@ -16,3 +16,12 @@
 
 # IDE files
 .idea
+
+# AI coder local state
+.atomcode/
+
+# Go Task
+.task/
+
+# Local commit message draft (user commits manually)
+COMMIT.md
